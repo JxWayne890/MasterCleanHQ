@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { clientLetters } from '../src/data/clientLetters.js';
 
 // These checks run against the static output produced by npm run build.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -78,7 +79,7 @@ test('the trust bar contains only the four approved organizations and attributes
   const proof = sectionByLabel('mcc-client-title');
   const organizations = [...proof.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((match) => match[1]);
   const approved = [
-    ['Housley FLP', '/img/clients/housley-group.svg'],
+    ['Housley Family LP', '/img/clients/housley-group.svg'],
     ['Rowland McCrory Construction', '/img/clients/rowland-mccrory.png'],
     ['Veribest ISD', '/img/clients/veribest-isd.png'],
     ['Miles ISD', '/img/clients/miles-isd.png'],
@@ -93,7 +94,7 @@ test('the trust bar contains only the four approved organizations and attributes
     assert.ok(attribute(image, 'alt'), `${name} needs meaningful alternative text`);
     assert.ok((await fs.stat(path.join(dist, logoPath))).isFile(), `${name} logo must ship in the build`);
   }
-  assert.match(proof, /alt="Housley Group logo, representing Housley FLP"/);
+  assert.match(proof, /alt="Housley Group logo, representing Housley Family LP"/);
 });
 
 test('visible FAQ answers agree with the homepage structured data and legal business identity', () => {
@@ -120,7 +121,14 @@ test('visible FAQ answers agree with the homepage structured data and legal busi
 
 test('the new homepage does not publish unverified testimonials, ratings, or response guarantees', () => {
   const visible = text(html);
-  assert.doesNotMatch(html, /<blockquote\b/i, 'Publish customer quotations only after their wording and attribution are approved');
+  // Quotations are allowed only when they come word for word from an approved client letter
+  // (src/data/clientLetters.js, approved by John on Dec 6, 2026).
+  const approved = clientLetters.flatMap((letter) => [letter.quote, letter.more]).filter(Boolean);
+  const quotes = [...html.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi)].map((match) => text(match[1]));
+  for (const quote of quotes) {
+    const body = quote.replace(/^[“"]|[”"]$/g, '').replace(/[“”]/g, '').trim();
+    assert.ok(approved.some((line) => body.includes(line)), 'Publish customer quotations only after their wording and attribution are approved: ' + body.slice(0, 80));
+  }
   for (const schema of schemas) {
     assert.notEqual(schema['@type'], 'Review');
     assert.equal(schema.aggregateRating, undefined);

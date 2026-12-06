@@ -3,7 +3,7 @@ import { PHONE_E164 } from '../config/site';
 import './home/home.css';
 
 const clients = [
-    { name: 'Housley FLP', note: 'Housley Group', image: '/img/clients/housley-group.svg', width: 288, height: 90, className: 'mcc-client-housley' },
+    { name: 'Housley Family LP', note: 'Housley Group', image: '/img/clients/housley-group.svg', width: 288, height: 90, className: 'mcc-client-housley' },
     { name: 'Rowland McCrory Construction', image: '/img/clients/rowland-mccrory.png', width: 320, height: 119, className: 'mcc-client-rowland' },
     { name: 'Veribest ISD', image: '/img/clients/veribest-isd.png', width: 136, height: 136, className: 'mcc-client-veribest' },
     { name: 'Miles ISD', image: '/img/clients/miles-isd.png', width: 288, height: 190, className: 'mcc-client-miles' },
@@ -17,7 +17,7 @@ export function ClientTrustBar() {
                 <ul className="mcc-client-list">
                     {clients.map((client) => (
                         <li key={client.name} className={client.className}>
-                            <img src={client.image} width={client.width} height={client.height} alt={client.note ? client.note + ' logo, representing Housley FLP' : client.name + ' logo'} decoding="async" />
+                            <img src={client.image} width={client.width} height={client.height} alt={client.note ? client.note + ' logo, representing Housley Family LP' : client.name + ' logo'} decoding="async" />
                             <span>{client.name}</span>
                         </li>
                     ))}

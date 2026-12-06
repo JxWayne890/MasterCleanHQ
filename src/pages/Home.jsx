@@ -1,6 +1,7 @@
 import Hero, { ClientTrustBar } from '../components/Hero';
 import HomeSections, { homeFaqs } from '../components/home/HomeSections';
 import Contact from '../components/Contact';
+import ClientLetters from '../components/home/ClientLetters';
 import SEO from '../components/SEO';
 import { SITE_URL } from '../config/site';
 import { buildBaseSchemas, buildFaqSchema, buildWebPageSchema } from '../seo/schemas';
@@ -18,6 +19,7 @@ export default function Home() {
             <Hero />
             <ClientTrustBar />
             <HomeSections />
+            <ClientLetters />
             <Contact />
         </div>
     );

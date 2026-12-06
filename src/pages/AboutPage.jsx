@@ -9,11 +9,11 @@ const AboutPage = () => {
         <div style={{ backgroundColor: 'var(--off-white)', minHeight: '100vh' }}>
             <SEO
                 title="About Master Commercial Clean | West Texas Commercial Cleaning"
-                description="Founded in October 2024, Master Commercial Clean provides professional janitorial services across West Texas from our San Angelo headquarters."
+                description="Founded in July 2026, Master Commercial Clean provides professional janitorial services across West Texas from our San Angelo headquarters."
                 path="/about"
                 schemas={[
                     ...buildBaseSchemas(),
-                    buildWebPageSchema({ path: '/about', title: 'About Master Commercial Clean', description: 'Professional commercial cleaning services across West Texas since October 2024.' }),
+                    buildWebPageSchema({ path: '/about', title: 'About Master Commercial Clean', description: 'Professional commercial cleaning services across West Texas since July 2026.' }),
                     buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
                 ]}
             />
@@ -41,7 +41,7 @@ const AboutPage = () => {
                         Founded on Reliability
                     </h2>
                     <p style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '1.5rem', fontSize: '1.05rem' }}>
-                        Master Commercial Clean was founded in October 2024 in San Angelo, Texas, with a straightforward mission: deliver reliable, professional commercial cleaning services that West Texas businesses can depend on. From day one, we built our operation around clear communication, documented scopes of work, and consistent follow-through.
+                        Master Commercial Clean was founded in July 2026 in San Angelo, Texas, with a straightforward mission: deliver reliable, professional commercial cleaning services that West Texas businesses can depend on. From day one, we built our operation around clear communication, documented scopes of work, and consistent follow-through.
                     </p>
                     <p style={{ fontFamily: 'var(--font-sans)', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '1.5rem', fontSize: '1.05rem' }}>
                         West Texas is a unique operating environment. The climate is harsh — extreme summer heat, persistent wind-driven dust, low humidity, and occasional severe weather all create challenges that generic cleaning companies from outside the region do not fully understand. We built our processes and equipment choices around these realities because we live and work here every day.
