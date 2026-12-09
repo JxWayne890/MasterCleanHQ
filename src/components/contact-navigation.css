@@ -81,6 +81,7 @@
 .mcc-footer-partner a { display: flex; align-items: center; gap: .4rem; font-size: .8rem; line-height: 1.7; color: #ffae7f; margin-top: .5rem; }
 .mcc-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid #294051; color: #a5b6c3; }
 .mcc-footer-bottom p { font-size: .72rem; line-height: 1.6; }
+.mcc-footer-bottom .mcc-footer-credit:hover { color: inherit; text-decoration: underline; }
 
 @media (max-width: 1180px) {
     .mcc-desktop-nav { gap: 1.15rem; }
