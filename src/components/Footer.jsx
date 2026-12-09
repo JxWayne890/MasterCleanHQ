@@ -55,7 +55,7 @@ const Footer = ({ hideContactDetails }) => (
                 </div>
             </div>
             <div className="mcc-footer-bottom">
-                <p>© {new Date().getFullYear()} Master Clean HQ LLC, doing business as Master Commercial Clean.</p>
+                <p>© {new Date().getFullYear()} Master Clean HQ LLC, doing business as Master Commercial Clean. Website by <a className="mcc-footer-credit" href="https://theprovidersystem.com/">The Provider System</a></p>
                 {!hideContactDetails && <p>San Angelo, Texas</p>}
             </div>
         </div>
